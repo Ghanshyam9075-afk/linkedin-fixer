@@ -1,0 +1,120 @@
+{
+  "theme": "light",
+  "archetype": "Swiss & High-Contrast (Archetype 4)",
+  "vibe": "Objective, rigid, functional, premium technical tool. It must feel like an industrial-grade analyzer, not a consumer social app.",
+  "typography": {
+    "heading": {
+      "font": "Chivo, sans-serif",
+      "weights": ["700", "900"],
+      "usage": "H1-H6. Must use tight letter spacing (tracking-tight). Banned: Inter, Roboto, Open Sans. Never center-align headings unless explicitly designing a poster-like hero.",
+      "scales": {
+        "h1": "text-5xl md:text-6xl+ font-black tracking-tighter uppercase",
+        "h2": "text-3xl md:text-4xl font-bold tracking-tight",
+        "h3": "text-xl md:text-2xl font-bold tracking-tight",
+        "h4": "text-lg md:text-xl font-bold"
+      }
+    },
+    "body": {
+      "font": "IBM Plex Sans, sans-serif",
+      "weights": ["400", "500"],
+      "usage": "Paragraphs, lists, standard descriptions. Keep leading relaxed."
+    },
+    "mono": {
+      "font": "IBM Plex Mono, monospace",
+      "weights": ["400", "600"],
+      "usage": "Scores, metrics, tags, overlines. Labels MUST be Uppercase + Tiny + Wide Spacing (tracking-[0.2em])."
+    }
+  },
+  "colors": {
+    "background": {
+      "page": "#FFFFFF",
+      "surface": "#F4F4F4",
+      "surface_alt": "#E5E5E5"
+    },
+    "text": {
+      "primary": "#0A0A0A",
+      "secondary": "#555555",
+      "inverse": "#FFFFFF"
+    },
+    "border": {
+      "default": "#0A0A0A",
+      "subtle": "#CCCCCC"
+    },
+    "brand": {
+      "primary": "#FF4500",
+      "primary_hover": "#CC3700",
+      "primary_foreground": "#FFFFFF"
+    },
+    "feedback": {
+      "success": "#006400",
+      "warning": "#FFD700",
+      "critical": "#0A0A0A"
+    }
+  },
+  "layout_and_spacing": {
+    "strategy": "The Control Room Grid",
+    "container": "Max width 1440px, generous horizontal padding (px-6 md:px-12).",
+    "spacing_scale": "Use generous Tailwind spacing (p-6, p-8) inside containers to prevent text collision with borders.",
+    "grid_system": "Strict grid hierarchy. gap-0 with overlapping 1px borders (border-collapse style) or gap-4 with independent brutalist cards.",
+    "alignment": "Strictly left-aligned. Asymmetry is preferred. No centering of text blocks."
+  },
+  "surface_strategies": {
+    "style": "Grid Borders & Brutalist Flat",
+    "borders": "1px solid #0A0A0A everywhere. No rounded corners (rounded-none).",
+    "shadows": "No soft drop shadows. Use hard shadows for interactive elements on hover: shadow-[4px_4px_0px_#0A0A0A].",
+    "glassmorphism": "FORBIDDEN. Use solid flat colors."
+  },
+  "components": {
+    "button": {
+      "primary": "bg-[#FF4500] text-white border border-[#0A0A0A] rounded-none px-6 py-3 font-bold uppercase tracking-wider hover:-translate-y-1 hover:shadow-[4px_4px_0px_#0A0A0A] transition-all",
+      "secondary": "bg-[#F4F4F4] text-[#0A0A0A] border border-[#0A0A0A] rounded-none px-6 py-3 font-bold uppercase tracking-wider hover:-translate-y-1 hover:shadow-[4px_4px_0px_#0A0A0A] transition-all"
+    },
+    "card": {
+      "base": "bg-white border border-[#0A0A0A] rounded-none p-6 md:p-8",
+      "hover": "hover:bg-[#F4F4F4] transition-colors duration-200"
+    },
+    "input": {
+      "base": "bg-white border border-[#0A0A0A] rounded-none px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#FF4500] focus:border-transparent font-mono text-sm"
+    },
+    "badge": {
+      "base": "px-2 py-1 border border-[#0A0A0A] rounded-none text-xs font-mono uppercase tracking-widest bg-[#E5E5E5]"
+    },
+    "score_indicator": {
+      "style": "Massive typography + Monospace grid. DO NOT use generic donut charts. Use a segmented bar (10 blocks, colored based on score) or a massive fraction (e.g., 85/100) taking up an entire grid cell."
+    }
+  },
+  "motion_and_interactions": {
+    "philosophy": "Mechanical and instant.",
+    "transitions": "Fast, linear or sharp ease (duration-150). No bouncy spring animations.",
+    "hover_states": "Hard shadows appear instantly, borders thicken, or backgrounds invert."
+  },
+  "media_and_icons": {
+    "icons": {
+      "library": "lucide-react",
+      "style": "Sharp, technical. strokeWidth={2}. Avoid playful or rounded icons."
+    },
+    "images": [
+      {
+        "category": "hero_background_abstract",
+        "url": "https://images.unsplash.com/photo-1504625709867-b4e45e3bb9dd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA4Mzl8MHwxfHNlYXJjaHwyfHxicnV0YWxpc3QlMjBhcmNoaXRlY3R1cmUlMjBhYnN0cmFjdHxlbnwwfHx8fDE3ODA2MzQ0Mzl8MA&ixlib=rb-4.1.0&q=85",
+        "description": "High-contrast architectural grid. Use as a masked texture in the hero section (opacity 10-20% max) to provide an industrial structural feel without overwhelming text."
+      },
+      {
+        "category": "report_preview_texture",
+        "url": "https://images.pexels.com/photos/32466569/pexels-photo-32466569.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Raw concrete texture. Use for empty states or report cover backgrounds to emphasize the 'raw data / objective analysis' vibe."
+      }
+    ]
+  },
+  "testing": {
+    "attributes": "All interactive and key informational elements MUST include a data-testid attribute in kebab-case."
+  },
+  "instructions_to_main_agent": [
+    "Install required fonts from Google Fonts: Chivo, IBM Plex Sans, IBM Plex Mono.",
+    "Enforce brutalist design: remove all border-radius (rounded-none), use 1px solid black borders.",
+    "Do not use generic blue colors. The primary action color is Signal Orange (#FF4500).",
+    "For the score visualization, create a brutalist layout: large grid areas with massive font sizes for numbers, avoiding standard pie/donut charts.",
+    "Build the dashboard using a 'Control Room' grid layout: tight gap-0 with overlapping borders or gap-6 with hard-edged cards.",
+    "Ensure all text contrasts meet APCA standards. Do not use light grey text; use #555555 at minimum for secondary text."
+  ]
+}
